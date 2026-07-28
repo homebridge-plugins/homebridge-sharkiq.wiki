@@ -9,6 +9,22 @@ Shark IQ uses SharkNinja's hosted sign-in rather than a plain username and passw
 - If sign-in used to work and now fails with an "unauthorized" error, your saved token has likely been revoked (for example by signing out in the SharkClean app). Generate a fresh login code and paste it in again.
 - If it still fails, remove the cached auth files (`.sharkiq_oauth.json` and `.sharkiq.json`) from your Homebridge storage directory and sign in again from scratch.
 
+### "Unable to get token data. HTTP 403"
+
+This nearly always means the login code was already used or has expired, rather than anything being wrong with your account. The code is single-use and only lasts a few minutes.
+
+The usual causes:
+
+- **The SharkClean app opened when you clicked Accept.** The app treats the final address as an Alexa-style account link, shows a "Linking Error", and spends the code in the process. Use a browser on a computer that does not have the app installed.
+- **Too long passed** between signing in and clicking **Exchange Code**.
+- **The login URL and the code did not match.** Generating a new URL invalidates any older login tab, so do not mix them.
+
+In every case the fix is the same: click **Generate Login URL** again, sign in with the new URL, and exchange the code straight away.
+
+### The browser will not show the callback address
+
+Safari in particular discards the address instead of displaying it. See [[Installation]] for a method that works in every browser, using the browser's Network tab.
+
 ## Vacuums Not Appearing
 
 - The easiest option is to leave the `vacuums` list **empty** - the plugin then adds every robot on your account.
