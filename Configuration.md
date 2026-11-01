@@ -28,3 +28,7 @@ Add the following to your configuration file inside the `platforms` array.
 | `externalAccessory` | `boolean` | `false` | When enabled, each vacuum is published as a standalone external accessory with its own HomeKit pairing code, instead of being bridged through Homebridge. Applies to both HAP and Matter registration modes. |
 | `preferMatter` | `boolean` | `true` | When enabled, the plugin will use the Homebridge Matter API (requires Homebridge v2.0+ with Matter enabled). Falls back to HAP if Matter is unavailable. |
 | `enableMatter` | `boolean` | `true` | Allow the plugin to use Homebridge Matter support when available. Set to false to always use HAP accessories. |
+| `matrixClean` | `boolean` | `false` | When cleaning specific rooms from HomeKit, use the SharkClean app's "Matrix Clean" (a two-pass cross-hatch) instead of a plain single-pass clean. Only affects room cleans, not whole-house ones. |
+| `errorSensor` | `boolean` | `false` | Adds a sensor that opens whenever the vacuum reports an error, such as a stuck brushroll or a missing dust bin, so you can be notified. Errors are always written to the Homebridge log whether or not this is switched on. |
+| `waterTankSensor` | `boolean` | `false` | Adds a sensor that opens when a fitted water tank has run dry, so you can be notified. A vacuum with no tank fitted stays closed. Only for models that mop. |
+| `mopPlateSensor` | `boolean` | `false` | Adds a sensor that opens when the mop plate is not attached. Only for models that mop. |
