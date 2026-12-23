@@ -16,7 +16,7 @@ sudo npm i -g @homebridge-plugins/homebridge-sharkiq
 
 The plugin settings screen in the Homebridge UI includes an **OAuth Assistant** which signs you in to SharkNinja without needing to put your password in the config. It works like this:
 
-1. If your SharkNinja account is registered in Europe, set the **EU region** option first and save.
+1. If your SharkNinja account is registered in Europe or the UK, turn on **SharkClean European Server** first and save.
 2. Open the plugin settings and find the **OAuth Assistant** card.
 3. Click **Generate Login URL** and copy the URL it produces.
 4. Open that URL in a browser **on a computer** — not on a phone or tablet that has the SharkClean app installed. If the SharkClean app is present it will grab the final step of the login, show a "Linking Error" about Alexa, and use up the one-time code — the exchange will then fail with an HTTP 403 error.
@@ -40,13 +40,13 @@ There is a way that works in every browser. The final step is an ordinary redire
 3. Turn on **Preserve Log**, so the entries survive the failed navigation.
 4. Paste a **freshly generated** login URL into the address bar and sign in.
 5. Click **Accept**. Safari will show a "cannot open the page" error — that is expected.
-6. In the Network tab, find the **last** entry from `login.sharkninja.com` with status **302**.
+6. In the Network tab, find the **last** entry from `login.sharkninja.com` (or `logineu.sharkninja.com` for European and UK accounts) with status **302**.
 7. Click it → **Headers** → under **Response**, find **Location**. It reads `com.sharkninja.shark://...?code=...&state=...`.
 8. Copy that value into **Callback URL or OAuth Code** and click **Exchange Code** straight away.
 
 If the Headers view is awkward, the **Response** tab of that same entry shows the same address as plain text, starting "Found. Redirecting to".
 
-**Chrome or Edge**: the same method works — F12 → **Network** → tick **Preserve log** → find the last `login.sharkninja.com` entry with status 302 → **Headers** → **Location**.
+**Chrome or Edge**: the same method works — F12 → **Network** → tick **Preserve log** → find the last `login.sharkninja.com` (or `logineu.sharkninja.com`) entry with status 302 → **Headers** → **Location**.
 
 **Firefox**: usually simpler, as it tends to leave the address it could not open in the address bar. If it does not, its Network tab works the same way.
 
